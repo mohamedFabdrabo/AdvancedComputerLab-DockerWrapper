@@ -19,6 +19,8 @@ Development Directory/
 ├── AdvancedComputerLab-Frontend/
 └── AdvancedComputerLab-Docker/  # This repository
 ```
+The backend Repo: https://github.com/mohamedFabdrabo/AdvancedComputerLab-backend
+The front end Repo: https://github.com/alieldab3/AdvancedComputerLab-Frontend
 
 ### 2. Setup Environment Variables
 
@@ -47,11 +49,6 @@ This single command will:
 - **MongoDB**: localhost:27017
 
 ## Common Commands
-
-### View Running Containers
-```bash
-docker-compose ps
-```
 
 ### View Logs
 ```bash
@@ -103,59 +100,6 @@ Edit `.env` file to customize:
 ### Adding Environment Variables for Backend
 
 If the backend needs additional environment variables (like API keys), add them to the `environment` section in `docker-compose.yml` under the `backend` service.
-
-## Project Structure
-
-```
-AdvancedComputerLab-Docker/
-├── docker-compose.yml      # Docker Compose orchestration file
-├── Dockerfile.backend       # Backend container configuration
-├── Dockerfile.frontend      # Frontend container configuration
-├── nginx.conf              # Nginx web server configuration
-├── .env.example            # Environment variables template
-├── .gitignore
-├── README.md
-└── scripts/
-    ├── start.sh            # Start script for Unix/Linux/Mac
-    └── start.bat           # Start script for Windows
-```
-
-## Troubleshooting
-
-### Port Already in Use
-
-If ports 3000, 5000, or 27017 are already in use:
-
-1. Either stop the conflicting services
-2. Or modify the `.env` file to use different ports:
-```bash
-BACKEND_PORT=5001
-FRONTEND_PORT=3001
-MONGO_PORT=27018
-```
-
-### MongoDB Connection Issues
-
-Ensure MongoDB container is healthy:
-```bash
-docker-compose logs mongodb
-```
-
-Check that the backend can reach MongoDB:
-```bash
-docker-compose exec backend npm start
-```
-
-### Frontend Not Loading
-
-1. Check frontend logs: `docker-compose logs frontend`
-2. Ensure backend is running: `docker-compose logs backend`
-3. Clear browser cache and hard refresh (Ctrl+Shift+R)
-
-### Volumes Not Persisting
-
-Ensure you're not running `docker-compose down -v` which removes volumes. Use just `docker-compose down` to preserve data.
-
 ## Development Workflow
 
 ### Hot Reload
@@ -169,67 +113,7 @@ The docker-compose setup includes volume mounts for both backend and frontend, e
 
 Connect to MongoDB using MongoDB Compass or any MongoDB client:
 - Connection String: `mongodb://root:password@localhost:27017/advancedcomputerlab?authSource=admin`
-
-## Production Deployment
-
-For production deployment:
-
-1. Update `.env` with production values:
-   - Set `NODE_ENV=production`
-   - Use strong MongoDB credentials
-   - Use appropriate API URLs
-
-2. Rebuild with production optimizations:
-```bash
-docker-compose build --no-cache
-```
-
-3. Run with resource limits:
-```bash
-docker-compose up -d
-```
-
-4. Set up reverse proxy (nginx/Apache) in front of the services
-5. Enable HTTPS/SSL certificates
-6. Set up monitoring and logging
-
-## Service Descriptions
-
-### MongoDB
-- Image: mongo:5.0
-- Purpose: Main database
-- Health Check: Every 10 seconds
-
-### Backend
-- Based on Node.js 12.19.0
-- Express.js REST API
-- Port: 5000
-- Depends on: MongoDB
-
-### Frontend
-- Based on React 17
-- Built with nginx for production-like environment
-- Port: 3000
-- Depends on: Backend
-
-## Contributing
-
-When making changes to the Dockerfiles or docker-compose configuration:
-
-1. Test locally with `docker-compose up -d`
-2. Verify all services start correctly
-3. Test the application flow end-to-end
-4. Document any changes to environment variables
-5. Update this README if needed
-
-## Additional Resources
-
-- [Docker Documentation](https://docs.docker.com/)
-- [Docker Compose Documentation](https://docs.docker.com/compose/)
-- [MongoDB Docker Hub](https://hub.docker.com/_/mongo)
-- [Node.js Docker Hub](https://hub.docker.com/_/node)
-- [Nginx Docker Hub](https://hub.docker.com/_/nginx)
-
+- 
 ## License
 
 This wrapper repository follows the same license as the main project.
