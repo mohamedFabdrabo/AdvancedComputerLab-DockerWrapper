@@ -41,12 +41,18 @@ This single command will:
 - Start MongoDB database
 - Start Node.js backend server
 - Start React frontend application
-
+- 
 ### 4. Access the Application
 
 - **Frontend**: http://localhost:3000
 - **Backend API**: http://localhost:5000
 - **MongoDB**: localhost:27017
+
+### 5. (Optional) Initiate the database with testing data:
+
+```bash
+docker exec acl_backend node seed.js
+```
 
 ## Common Commands
 
