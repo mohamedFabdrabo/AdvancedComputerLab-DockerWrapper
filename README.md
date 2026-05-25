@@ -12,6 +12,30 @@ This is a Docker wrapper repository for the Advanced Computer Lab project. It pr
 
 ### 1. Clone/Initialize Repository Structure
 
+If you have not already cloned the backend and frontend repositories, use one of the following options.
+
+Option A: Clone with helper script
+
+Unix/Linux/macOS:
+```bash
+cd AdvancedComputerLab-Docker
+./setup-repos.sh
+```
+Windows (PowerShell/CMD):
+```bat
+cd AdvancedComputerLab-Docker
+setup-repos.bat
+```
+
+Option B: Clone manually
+
+```bash
+cd ..
+git clone https://github.com/mohamedFabdrabo/AdvancedComputerLab-backend.git
+git clone https://github.com/alieldab3/AdvancedComputerLab-Frontend.git
+cd AdvancedComputerLab-Docker
+```
+
 Ensure you have the following folder structure:
 ```
 Development Directory/
