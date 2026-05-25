@@ -217,6 +217,15 @@ docker-compose up -d
 5. Enable HTTPS/SSL certificates
 6. Set up monitoring and logging
 
+## Repository References
+
+If you want to view or contribute to the source code directly on GitHub, use these repositories:
+
+- Backend: https://github.com/mohamedFabdrabo/AdvancedComputerLab-backend
+- Frontend: https://github.com/alieldab3/AdvancedComputerLab-Frontend
+
+For local setup, see `setup-repos.sh` and `setup-repos.bat`.
+
 ## Service Descriptions
 
 ### MongoDB
