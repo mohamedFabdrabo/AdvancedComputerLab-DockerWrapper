@@ -43,6 +43,8 @@ Development Directory/
 ├── AdvancedComputerLab-Frontend/
 └── AdvancedComputerLab-Docker/  # This repository
 ```
+The backend Repo: https://github.com/mohamedFabdrabo/AdvancedComputerLab-backend
+The front end Repo: https://github.com/alieldab3/AdvancedComputerLab-Frontend
 
 ### 2. Setup Environment Variables
 
@@ -63,19 +65,20 @@ This single command will:
 - Start MongoDB database
 - Start Node.js backend server
 - Start React frontend application
-
+- 
 ### 4. Access the Application
 
 - **Frontend**: http://localhost:3000
 - **Backend API**: http://localhost:5000
 - **MongoDB**: localhost:27017
 
-## Common Commands
+### 5. (Optional) Initiate the database with testing data:
 
-### View Running Containers
 ```bash
-docker-compose ps
+docker exec acl_backend node seed.js
 ```
+
+## Common Commands
 
 ### View Logs
 ```bash
@@ -127,59 +130,6 @@ Edit `.env` file to customize:
 ### Adding Environment Variables for Backend
 
 If the backend needs additional environment variables (like API keys), add them to the `environment` section in `docker-compose.yml` under the `backend` service.
-
-## Project Structure
-
-```
-AdvancedComputerLab-Docker/
-├── docker-compose.yml      # Docker Compose orchestration file
-├── Dockerfile.backend       # Backend container configuration
-├── Dockerfile.frontend      # Frontend container configuration
-├── nginx.conf              # Nginx web server configuration
-├── .env.example            # Environment variables template
-├── .gitignore
-├── README.md
-└── scripts/
-    ├── start.sh            # Start script for Unix/Linux/Mac
-    └── start.bat           # Start script for Windows
-```
-
-## Troubleshooting
-
-### Port Already in Use
-
-If ports 3000, 5000, or 27017 are already in use:
-
-1. Either stop the conflicting services
-2. Or modify the `.env` file to use different ports:
-```bash
-BACKEND_PORT=5001
-FRONTEND_PORT=3001
-MONGO_PORT=27018
-```
-
-### MongoDB Connection Issues
-
-Ensure MongoDB container is healthy:
-```bash
-docker-compose logs mongodb
-```
-
-Check that the backend can reach MongoDB:
-```bash
-docker-compose exec backend npm start
-```
-
-### Frontend Not Loading
-
-1. Check frontend logs: `docker-compose logs frontend`
-2. Ensure backend is running: `docker-compose logs backend`
-3. Clear browser cache and hard refresh (Ctrl+Shift+R)
-
-### Volumes Not Persisting
-
-Ensure you're not running `docker-compose down -v` which removes volumes. Use just `docker-compose down` to preserve data.
-
 ## Development Workflow
 
 ### Hot Reload
